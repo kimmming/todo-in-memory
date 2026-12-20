@@ -20,7 +20,9 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/todos/v1")
 public class TodoController {
-    @Autowired private TodoService todoService;
+
+    @Autowired
+    private TodoService todoService;
 
     @GetMapping
     @Operation(summary = "전체 작업 조회", description = "전체 작업 조회")
