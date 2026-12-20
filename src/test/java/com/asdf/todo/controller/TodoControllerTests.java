@@ -83,11 +83,36 @@ public class TodoControllerTests {
 
   @Test
   public void testUpdateTodo() throws Exception {
+    Todo existingTodo = new Todo();
+    existingTodo.setId(1L);
+    existingTodo.setTitle("Existing Todo");
 
+    Todo updatedTodo = new Todo();
+    updatedTodo.setId(1L);
+    updatedTodo.setTitle("Updated Todo");
+
+    given(todoService.findById(1L)).willReturn(existingTodo);
+    given(todoService.update(anyLong(), any(Todo.class)))
+        .willReturn(updatedTodo);
+
+    mockMvc.perform(
+        put("/api/todos/v1/1")
+            .contentType(MediaType.APPLICATION_JSON)
+            .content("{\"title\": \"Updated Todo\"}"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.id").value(1L))
+        .andExpect(jsonPath("$.title").value("Updated Todo"));
   }
 
   @Test
   public void testDeleteTodo() throws Exception {
+    Todo todo = new Todo();
+    todo.setId(1L);
+    todo.setTitle("Test Todo");
 
+    given(todoService.findById(1L)).willReturn(todo);
+
+    mockMvc.perform(delete("/api/todos/v1/1").accept(MediaType.APPLICATION_JSON))
+        .andExpect(status().isNoContent());
   }
 }
